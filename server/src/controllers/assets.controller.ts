@@ -1,7 +1,6 @@
 import { Request, Response } from 'express';
 import { fetchAllCitiesData, fetchCityHistory, cities } from '../services/eco-aggregator.service';
 
-// Получение данных для всех городов
 export const getAllCities = async (_req: Request, res: Response): Promise<void> => {
   try {
     const citiesData = await fetchAllCitiesData();
@@ -14,7 +13,6 @@ export const getAllCities = async (_req: Request, res: Response): Promise<void> 
   }
 };
 
-// Получение данных для конкретного города
 export const getCityById = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
@@ -36,7 +34,6 @@ export const getCityById = async (req: Request, res: Response): Promise<void> =>
   }
 };
 
-// Получение истории данных для города и параметра
 export const getCityHistory = async (req: Request, res: Response): Promise<void> => {
   try {
     const { cityId, parameter } = req.query;
@@ -68,7 +65,6 @@ export const getCityHistory = async (req: Request, res: Response): Promise<void>
   }
 };
 
-// Получение списка всех доступных городов
 export const getCitiesList = async (_req: Request, res: Response): Promise<void> => {
   try {
     res.json(cities);
@@ -80,11 +76,9 @@ export const getCitiesList = async (_req: Request, res: Response): Promise<void>
   }
 };
 
-// Старые методы для обратной совместимости
 export const getAllAssets = async (_req: Request, res: Response): Promise<void> => {
   try {
     const citiesData = await fetchAllCitiesData();
-    // Преобразуем в старый формат для совместимости
     const assets = citiesData.flatMap(cityData => [
       {
         id: cityData.city.id * 10 + 1,
@@ -154,7 +148,6 @@ export const getAssetById = async (req: Request, res: Response): Promise<void> =
     const { id } = req.params;
     const citiesData = await fetchAllCitiesData();
     
-    // Преобразуем в старый формат
     const assets = citiesData.flatMap(cityData => [
       {
         id: cityData.city.id * 10 + 1,
@@ -233,7 +226,6 @@ export const getAssetHistory = async (req: Request, res: Response): Promise<void
       return;
     }
 
-    // Преобразуем assetId в cityId и parameter
     const cityId = Math.floor(Number(assetId) / 10);
     const paramIndex = Number(assetId) % 10;
     const parameters = ['pm25', 'pm10', 'co', 'o3'];

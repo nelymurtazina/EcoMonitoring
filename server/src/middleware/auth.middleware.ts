@@ -23,7 +23,7 @@ export const authMiddleware = (req: Request, res: Response, next: NextFunction):
       return;
     }
 
-    const token = authHeader.substring(7); // Убираем 'Bearer '
+    const token = authHeader.substring(7);
 
     if (!process.env.JWT_SECRET) {
       res.status(500).json({ error: 'JWT секрет не настроен' });

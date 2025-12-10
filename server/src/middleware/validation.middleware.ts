@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import { body, param, query, validationResult } from 'express-validator';
+import { body, param, validationResult } from 'express-validator';
 
 export const handleValidationErrors = (req: Request, res: Response, next: NextFunction): void => {
   const errors = validationResult(req);
@@ -11,7 +11,6 @@ export const handleValidationErrors = (req: Request, res: Response, next: NextFu
   return;
 };
 
-// Валидация регистрации
 export const validateRegister = [
   body('email')
     .isEmail()
@@ -27,7 +26,6 @@ export const validateRegister = [
   handleValidationErrors
 ];
 
-// Валидация входа
 export const validateLogin = [
   body('email')
     .isEmail()
@@ -39,39 +37,10 @@ export const validateLogin = [
   handleValidationErrors
 ];
 
-// Валидация добавления в портфель
-export const validateAddToPortfolio = [
-  body('assetId')
-    .isInt({ min: 1 })
-    .withMessage('assetId должен быть положительным числом'),
-  body('quantity')
-    .isFloat({ min: 0 })
-    .withMessage('Количество должно быть неотрицательным числом'),
-  handleValidationErrors
-];
-
-// Валидация ID в параметрах
 export const validateId = [
   param('id')
     .isInt({ min: 1 })
     .withMessage('ID должен быть положительным числом'),
-  handleValidationErrors
-];
-
-// Валидация истории активов
-export const validateAssetHistory = [
-  query('assetId')
-    .optional()
-    .isInt({ min: 1 })
-    .withMessage('assetId должен быть положительным числом'),
-  query('from')
-    .optional()
-    .isISO8601()
-    .withMessage('from должен быть валидной датой (ISO 8601)'),
-  query('to')
-    .optional()
-    .isISO8601()
-    .withMessage('to должен быть валидной датой (ISO 8601)'),
   handleValidationErrors
 ];
 

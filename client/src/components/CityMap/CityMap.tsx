@@ -56,7 +56,6 @@ const CityMap: React.FC<CityMapProps> = ({ cities, selectedCityId, onCityClick }
     document.head.appendChild(script);
 
     return () => {
-      // Очистка скрипта при размонтировании
       const existingScript = document.querySelector('script[src*="api-maps.yandex.ru"]');
       if (existingScript) {
         existingScript.remove();
@@ -64,7 +63,6 @@ const CityMap: React.FC<CityMapProps> = ({ cities, selectedCityId, onCityClick }
     };
   }, []);
 
-  // Инициализация карты
   useEffect(() => {
     if (!ymapsReady || !mapContainerRef.current || mapRef.current) return;
 
@@ -87,13 +85,11 @@ const CityMap: React.FC<CityMapProps> = ({ cities, selectedCityId, onCityClick }
     if (!mapRef.current || !window.ymaps || !cities.length) return;
 
     try {
-      // Удаляем старые маркеры
       markersRef.current.forEach(marker => {
         mapRef.current.geoObjects.remove(marker);
       });
       markersRef.current = [];
 
-      // Добавляем маркеры для каждого города
       cities.forEach(({ city, overallIndex }) => {
         const color = overallIndex >= 70 ? '#10b981' : overallIndex >= 50 ? '#f59e0b' : '#ef4444';
         
@@ -129,14 +125,12 @@ const CityMap: React.FC<CityMapProps> = ({ cities, selectedCityId, onCityClick }
     }
   };
 
-  // Обновление маркеров при изменении данных
   useEffect(() => {
     if (mapRef.current && ymapsReady) {
       updateMarkers();
     }
   }, [cities, selectedCityId, ymapsReady]);
 
-  // Очистка при размонтировании
   useEffect(() => {
     return () => {
       if (mapRef.current) {

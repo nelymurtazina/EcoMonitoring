@@ -39,14 +39,6 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </li>
             <li>
               <Link
-                to="/portfolio"
-                className={location.pathname === '/portfolio' ? styles.active : ''}
-              >
-                Наблюдения
-              </Link>
-            </li>
-            <li>
-              <Link
                 to="/settings"
                 className={location.pathname === '/settings' ? styles.active : ''}
               >

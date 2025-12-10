@@ -13,7 +13,7 @@ const Dashboard: React.FC = () => {
 
   useEffect(() => {
     loadCitiesData();
-    const interval = setInterval(loadCitiesData, 5 * 60 * 1000); // Обновление каждые 5 минут
+    const interval = setInterval(loadCitiesData, 5 * 60 * 1000); 
     return () => clearInterval(interval);
   }, []);
 
@@ -105,7 +105,6 @@ const Dashboard: React.FC = () => {
 
       {selectedCity && (
         <>
-          {/* Сводка и индекс качества */}
           <div className={styles.summaryGrid}>
             <section className={styles.summary}>
               <h2>Сводка</h2>
@@ -173,7 +172,6 @@ const Dashboard: React.FC = () => {
             </section>
           </div>
 
-          {/* Интерактивная карта */}
           <section className={styles.mapSection}>
             <h2>Интерактивная карта</h2>
             <p className={styles.mapHint}>
@@ -189,7 +187,6 @@ const Dashboard: React.FC = () => {
             />
           </section>
 
-          {/* Графики за 24 часа */}
           <section className={styles.chartsSection}>
             <h2>Графики и показатели (24 часа)</h2>
             <CityCharts cityId={selectedCity.city.id} />

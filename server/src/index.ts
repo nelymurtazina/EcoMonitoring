@@ -4,8 +4,6 @@ import dotenv from 'dotenv';
 import { createServer } from 'http';
 import { sequelize } from './config/database';
 import './models';
-import { initializeWebSocket } from './services/websocket.service';
-import { startDataUpdater } from './services/data-updater.service';
 
 dotenv.config();
 
@@ -19,7 +17,7 @@ app.use(express.urlencoded({ extended: true }));
 
 import authRoutes from './routes/auth.routes';
 import assetsRoutes from './routes/assets.routes';
-import portfolioRoutes from './routes/portfolio.routes';
+// portfolio routes удалены
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok', message: 'Server is running' });
@@ -27,7 +25,6 @@ app.get('/health', (_req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/assets', assetsRoutes);
-app.use('/api/portfolio', portfolioRoutes);
 
 const startServer = async () => {
   try {
@@ -42,9 +39,6 @@ const startServer = async () => {
     } else {
       console.log('Запуск без БД (DISABLE_DB=true)');
     }
-
-    initializeWebSocket(server);
-    startDataUpdater();
 
     server.listen(PORT, () => {
       console.log(`Сервер запущен на порту ${PORT}`);

@@ -49,7 +49,6 @@ export const cities: City[] = [
   { id: 5, name: 'Краснодар', code: 'krasnodar', lat: 45.0355, lon: 38.9753 }
 ];
 
-// Получение данных о погоде через OpenWeatherMap API (используем open-meteo как альтернативу)
 const fetchWeatherData = async (city: City): Promise<WeatherData> => {
   try {
     const params = new URLSearchParams({
@@ -82,12 +81,10 @@ const fetchWeatherData = async (city: City): Promise<WeatherData> => {
     };
   } catch (error) {
     console.error(`Ошибка получения погоды для ${city.name}:`, error);
-    // Возвращаем значения по умолчанию
     return { temperature: 0, humidity: 0, pressure: 0 };
   }
 };
 
-// Получение данных о качестве воздуха
 const fetchAirQualityData = async (city: City): Promise<AirQualityData> => {
   try {
     const params = new URLSearchParams({
@@ -126,13 +123,7 @@ const fetchAirQualityData = async (city: City): Promise<AirQualityData> => {
   }
 };
 
-// Расчет индекса качества воздуха (AQI) на основе PM2.5
 const calculateAirQualityIndex = (pm25: number): number => {
-  // Упрощенный расчет AQI на основе PM2.5
-  // 0-50: хорошее (0-100 баллов)
-  // 51-100: удовлетворительное (50-75 баллов)
-  // 101-150: умеренное (25-50 баллов)
-  // 151+: плохое (0-25 баллов)
   if (pm25 <= 12) return Math.max(90, 100 - (pm25 / 12) * 10);
   if (pm25 <= 35) return Math.max(70, 90 - ((pm25 - 12) / 23) * 20);
   if (pm25 <= 55) return Math.max(50, 70 - ((pm25 - 35) / 20) * 20);
@@ -140,18 +131,12 @@ const calculateAirQualityIndex = (pm25: number): number => {
   return Math.max(0, 25 - ((pm25 - 150) / 100) * 25);
 };
 
-// Расчет индекса качества воды (упрощенный, на основе доступных данных)
 const calculateWaterQualityIndex = (_city: City): number => {
-  // В реальности здесь должен быть запрос к API качества воды
-  // Пока используем случайное значение в диапазоне 60-90 для демонстрации
   return Math.floor(Math.random() * 30) + 60;
 };
 
-// Получение данных о радиации (упрощенная версия)
 const fetchRadiationData = async (city: City): Promise<number> => {
   try {
-    // В реальности здесь должен быть запрос к API Росгидромета
-    // Пока возвращаем нормальное значение (0.10-0.20 мкЗв/ч)
     return Number((0.10 + Math.random() * 0.10).toFixed(2));
   } catch (error) {
     console.error(`Ошибка получения радиации для ${city.name}:`, error);
@@ -159,7 +144,6 @@ const fetchRadiationData = async (city: City): Promise<number> => {
   }
 };
 
-// Получение всех экологических данных для города
 export const fetchCityEcoData = async (city: City): Promise<CityEcoData> => {
   try {
     const [weather, airQuality, radiation] = await Promise.all([
@@ -189,7 +173,6 @@ export const fetchCityEcoData = async (city: City): Promise<CityEcoData> => {
   }
 };
 
-// Получение данных для всех городов
 export const fetchAllCitiesData = async (): Promise<CityEcoData[]> => {
   const results = await Promise.allSettled(
     cities.map(city => fetchCityEcoData(city))
@@ -200,7 +183,6 @@ export const fetchAllCitiesData = async (): Promise<CityEcoData[]> => {
     .map(result => result.value);
 };
 
-// Получение истории данных для города и параметра
 export const fetchCityHistory = async (
   cityId: number,
   parameter: 'pm25' | 'pm10' | 'co' | 'o3' | 'temperature' | 'humidity' | 'pressure',
